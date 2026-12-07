@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — every protocol with no token yet, ranked by what its launch would be worth</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="sweep" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Every protocol that records no token, ranked by what its launch would be worth</p>
+    </div>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="panel" id="how">
+  <h2>How the board is priced</h2>
+  <p>Implied value = TVL × <strong>peer multiple</strong> × <strong>growth</strong> × <strong>tenure</strong> × <strong>breadth</strong>.
+  The peer multiple is the median market-cap / TVL of the tokenised protocols in the same category — a lending
+  protocol is priced like lending protocols, not like a DEX. Growth is the protocol’s own 7-day TVL change.
+  Tenure is how long it has run with no token on record. Breadth is how many chains it runs on.
+  <strong>Readiness</strong> (0–100) blends the same figures: growth 40, tenure 25, breadth 15, scale 20.
+  The board is the entry’s own claim, never make.fun’s; “records no token” means the snapshot carries none.</p>
+</section>
+
+<section class="panel controls">
+  <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <label>Sort <select id="sort">
+    <option value="implied">Implied value ↓</option>
+    <option value="readiness">Readiness ↓</option>
+    <option value="tvl">TVL ↓</option>
+    <option value="growth">7-day growth ↓</option>
+  </select></label>
+  <span class="count" id="count"></span>
+</section>
+
+<section class="panel">
+  <h2>Quadrant — implied value against launch readiness</h2>
+  <p class="hint">Top right is where a big launch meets a ready protocol. Gold dots are the 40-protocol watchlist; teal dots are pre-token protocols below the floor. Click a dot for the detail view.</p>
+  <div id="scatter"></div>
+</section>
+
+<section class="panel">
+  <h2>The board</h2>
+  <table id="board">
+    <thead><tr>
+      <th data-sort="rank">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th data-sort="tvl">TVL</th><th data-sort="growth">7d</th>
+      <th data-sort="implied">Implied value</th><th data-sort="readiness">Readiness</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pager">
+    <button id="prev" type="button">← Previous</button>
+    <span id="pageinfo"></span>
+    <button id="next" type="button">Next →</button>
+  </div>
+</section>
+
+<aside id="detail" class="detail" hidden>
+  <button id="close" type="button" aria-label="Close detail">×</button>
+  <div id="detail-body"></div>
+</aside>
+
+<footer class="foot">
+  <p>Snapshot: every protocol DefiLlama tracks at or above $5,000,000 TVL, fetched once and sealed.
+  The watchlist is the 40 protocols at or above the $50,000,000 floor that record no token and are not a
+  wrapped, staked or bridged product of one that trades. A board row’s farm plan is a concrete set of steps
+  with costs and times; it is not investment advice, and it never predicts whether or when a token is issued.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
